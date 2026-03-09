@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BharatAgro — India's Global Agri Trade Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0F0A;--ink2:#1C2A1C;--leaf:#1E5128;--leaf2:#2D7A3A;--leaf3:#4CAF50;
+  --gold:#C8960C;--gold2:#F5BC00;--saffron:#E65100;--saffron2:#FF6D00;
+  --cream:#F8F3E8;--cream2:#EDE4D0;--sky:#E8F5E9;
+  --red:#C62828;--blue:#1565C0;--white:#FFFFFF;
+  --radius:14px;--shadow:0 4px 24px rgba(0,0,0,0.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Instrument Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+
+/* ===== PAGES ===== */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ===== LANDING NAV ===== */
+.lnav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:rgba(10,15,10,0.96);backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:68px;border-bottom:1.5px solid rgba(78,160,82,0.3);
+}
+.logo-wrap{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-mark{width:38px;height:38px;background:linear-gradient(135deg,var(--leaf3),var(--gold2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.logo-text{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;color:#fff;letter-spacing:-0.3px;}
+.logo-text span{color:var(--gold2);}
+.lnav-links{display:flex;gap:28px;list-style:none;}
+.lnav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s;}
+.lnav-links a:hover{color:var(--gold2);}
+.lnav-right{display:flex;gap:10px;}
+.nbtn{padding:8px 18px;border-radius:8px;font-size:0.84rem;font-weight:600;cursor:pointer;font-family:'Instrument Sans',sans-serif;transition:all 0.2s;border:none;}
+.nbtn-ghost{background:rgba(255,255,255,0.08);color:#fff;border:1.5px solid rgba(255,255,255,0.2);}
+.nbtn-ghost:hover{background:rgba(255,255,255,0.15);}
+.nbtn-green{background:linear-gradient(135deg,var(--leaf2),var(--leaf3));color:#fff;box-shadow:0 3px 14px rgba(76,175,80,0.35);}
+.nbtn-green:hover{transform:translateY(-1px);box-shadow:0 5px 20px rgba(76,175,80,0.45);}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;background:var(--ink2);position:relative;overflow:hidden;
+  display:flex;align-items:center;padding:100px 5% 60px;
+}
+.hero-bg-grad{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 60% 50%,rgba(30,81,40,0.55) 0%,transparent 65%),radial-gradient(ellipse 40% 60% at 10% 90%,rgba(230,81,0,0.1) 0%,transparent 55%),linear-gradient(170deg,#060D06 0%,#0E1F0E 50%,#060D06 100%);}
+.hero-grid-overlay{position:absolute;inset:0;opacity:0.035;background-image:linear-gradient(rgba(255,255,255,1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,1) 1px,transparent 1px);background-size:60px 60px;}
+.hero-inner{position:relative;z-index:2;max-width:1280px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;padding:5px 14px;background:rgba(245,188,0,0.12);border:1px solid rgba(245,188,0,0.35);border-radius:50px;font-size:0.75rem;color:var(--gold2);font-weight:700;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:22px;}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,4vw,3.8rem);font-weight:800;line-height:1.12;color:#fff;margin-bottom:18px;letter-spacing:-1px;}
+.hero h1 em{color:var(--gold2);font-style:normal;display:block;}
+.hero-sub{color:rgba(255,255,255,0.62);font-size:1rem;line-height:1.72;max-width:460px;margin-bottom:36px;}
+.hero-portals{display:flex;flex-direction:column;gap:12px;}
+.portal-btn{
+  display:flex;align-items:center;gap:16px;padding:16px 22px;
+  border-radius:12px;border:1.5px solid;cursor:pointer;transition:all 0.25s;
+  font-family:'Instrument Sans',sans-serif;text-align:left;
+}
+.portal-btn:hover{transform:translateX(6px);}
+.pb-global{background:rgba(21,101,192,0.15);border-color:rgba(21,101,192,0.5);color:#fff;}
+.pb-global:hover{background:rgba(21,101,192,0.3);border-color:#1565C0;}
+.pb-india{background:rgba(198,40,40,0.12);border-color:rgba(198,40,40,0.45);color:#fff;}
+.pb-india:hover{background:rgba(198,40,40,0.25);border-color:var(--red);}
+.pb-farmer{background:rgba(30,81,40,0.2);border-color:rgba(76,175,80,0.45);color:#fff;}
+.pb-farmer:hover{background:rgba(30,81,40,0.4);border-color:var(--leaf3);}
+.pb-admin{background:rgba(200,150,12,0.12);border-color:rgba(200,150,12,0.4);color:#fff;}
+.pb-admin:hover{background:rgba(200,150,12,0.25);border-color:var(--gold);}
+.pb-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.pb-global .pb-icon{background:rgba(21,101,192,0.3);}
+.pb-india .pb-icon{background:rgba(198,40,40,0.25);}
+.pb-farmer .pb-icon{background:rgba(30,81,40,0.4);}
+.pb-admin .pb-icon{background:rgba(200,150,12,0.25);}
+.pb-label{font-size:0.8rem;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;opacity:0.6;margin-bottom:2px;}
+.pb-title{font-size:1rem;font-weight:600;}
+.pb-desc{font-size:0.8rem;opacity:0.65;margin-top:2px;}
+.pb-arrow{margin-left:auto;font-size:1.1rem;opacity:0.5;}
+
+/* Hero Right Showcase */
+.hero-showcase{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.hs-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:18px;backdrop-filter:blur(6px);animation:hsIn 0.5s ease both;}
+.hs-card:nth-child(1){animation-delay:0.1s;}
+.hs-card:nth-child(2){animation-delay:0.2s;margin-top:18px;}
+.hs-card:nth-child(3){animation-delay:0.3s;}
+.hs-card:nth-child(4){animation-delay:0.4s;margin-top:-18px;}
+@keyframes hsIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.hs-icon{font-size:2rem;margin-bottom:8px;}
+.hs-name{font-weight:700;color:#fff;font-size:0.9rem;margin-bottom:3px;}
+.hs-price{font-family:'JetBrains Mono',monospace;color:var(--gold2);font-size:0.82rem;}
+.hs-tag{display:inline-block;background:rgba(76,175,80,0.25);color:#81C784;font-size:0.68rem;padding:2px 7px;border-radius:20px;margin-top:5px;font-weight:600;}
+
+/* ===== TRUST BAR ===== */
+.trust{background:var(--cream2);padding:14px 5%;display:flex;justify-content:center;align-items:center;gap:36px;flex-wrap:wrap;border-bottom:1px solid rgba(0,0,0,0.07);}
+.ti{display:flex;align-items:center;gap:7px;font-size:0.82rem;color:var(--ink2);font-weight:600;}
+
+/* ===== PORTAL HEADERS ===== */
+.portal-header{
+  position:sticky;top:0;z-index:800;height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;font-size:0.88rem;font-weight:600;
+}
+.ph-global{background:linear-gradient(90deg,#0D2B6B,#1565C0);color:#fff;border-bottom:2px solid #90CAF9;}
+.ph-india{background:linear-gradient(90deg,#7B1818,#C62828);color:#fff;border-bottom:2px solid #EF9A9A;}
+.ph-farmer{background:linear-gradient(90deg,#0E2D12,#1E5128);color:#fff;border-bottom:2px solid #A5D6A7;}
+.ph-admin{background:linear-gradient(90deg,#2D2000,#5D4000);color:#fff;border-bottom:2px solid #FFD54F;}
+.ph-nav{display:flex;gap:20px;list-style:none;}
+.ph-nav a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.84rem;transition:color 0.2s;cursor:pointer;}
+.ph-nav a:hover{color:#fff;}
+.ph-right{display:flex;align-items:center;gap:12px;}
+.ph-back{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;padding:6px 14px;border-radius:7px;font-size:0.8rem;cursor:pointer;font-family:'Instrument Sans',sans-serif;}
+.ph-userbadge{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,0.1);padding:5px 12px 5px 6px;border-radius:20px;font-size:0.8rem;}
+.ph-avatar{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:0.8rem;}
+
+/* ===== SHARED SECTION STYLES ===== */
+.sec{padding:70px 5%;}
+.sec-sm{padding:45px 5%;}
+.ctr{max-width:1280px;margin:0 auto;}
+.sec-tag{display:inline-block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:4px 12px;border-radius:50px;margin-bottom:12px;}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,2.8vw,2.5rem);font-weight:800;margin-bottom:12px;line-height:1.2;letter-spacing:-0.5px;}
+.sec-sub{font-size:0.95rem;line-height:1.65;max-width:540px;opacity:0.65;}
+.row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:34px;flex-wrap:wrap;gap:14px;}
+
+/* ===== GRID SYSTEMS ===== */
+.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;}
+.g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;}
+
+/* ===== CARDS ===== */
+.card{background:#fff;border-radius:var(--radius);border:1px solid rgba(0,0,0,0.08);box-shadow:var(--shadow);overflow:hidden;transition:all 0.28s;}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(0,0,0,0.13);}
+.card-img{height:170px;display:flex;align-items:center;justify-content:center;font-size:3.8rem;position:relative;}
+.card-body{padding:18px;}
+.card-origin{font-size:0.71rem;color:#888;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px;}
+.card-name{font-weight:700;font-size:0.98rem;color:var(--ink);margin-bottom:5px;}
+.card-spec{font-size:0.81rem;color:#666;margin-bottom:12px;line-height:1.5;}
+.card-foot{display:flex;align-items:center;justify-content:space-between;}
+.card-price{font-family:'JetBrains Mono',monospace;font-size:1.05rem;font-weight:700;}
+.card-moq{font-size:0.72rem;color:#888;margin-top:2px;}
+.badge{display:inline-block;font-size:0.68rem;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:0.4px;}
+.badge-organic{background:#E8F5E9;color:#2E7D32;}
+.badge-premium{background:#FFF3E0;color:#E65100;}
+.badge-new{background:#E3F2FD;color:#1565C0;}
+.badge-bulk{background:#F3E5F5;color:#6A1B9A;}
+.card-badge-abs{position:absolute;top:10px;left:10px;}
+
+/* ===== BUTTONS ===== */
+.btn{padding:9px 20px;border-radius:8px;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:'Instrument Sans',sans-serif;border:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:6px;}
+.btn-primary-green{background:linear-gradient(135deg,var(--leaf),var(--leaf3));color:#fff;box-shadow:0 3px 12px rgba(30,81,40,0.3);}
+.btn-primary-green:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(30,81,40,0.4);}
+.btn-primary-blue{background:linear-gradient(135deg,#0D47A1,#1565C0);color:#fff;box-shadow:0 3px 12px rgba(21,101,192,0.3);}
+.btn-primary-blue:hover{transform:translateY(-1px);}
+.btn-primary-red{background:linear-gradient(135deg,#B71C1C,#C62828);color:#fff;}
+.btn-primary-red:hover{transform:translateY(-1px);}
+.btn-primary-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#fff;}
+.btn-outline{background:transparent;border:1.5px solid;font-size:0.84rem;}
+.btn-outline-green{color:var(--leaf2);border-color:var(--leaf2);}
+.btn-outline-green:hover{background:var(--leaf2);color:#fff;}
+.btn-sm{padding:7px 15px;font-size:0.8rem;}
+.btn-full{width:100%;justify-content:center;}
+
+/* ===== SEARCH ===== */
+.searchbar{display:flex;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 4px 22px rgba(0,0,0,0.10);}
+.sb-cat{padding:0 14px;background:var(--cream2);border:none;outline:none;font-family:'Instrument Sans',sans-serif;font-size:0.88rem;color:var(--ink);border-right:1px solid var(--cream2);min-width:150px;}
+.sb-inp{flex:1;padding:13px 18px;border:none;outline:none;font-family:'Instrument Sans',sans-serif;font-size:0.9rem;color:var(--ink);}
+.sb-btn{padding:13px 26px;border:none;font-size:0.88rem;font-weight:700;cursor:pointer;font-family:'Instrument Sans',sans-serif;}
+
+/* ===== STAT CARDS ===== */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-bottom:32px;}
+.stat-card{background:#fff;border-radius:var(--radius);padding:20px;border:1px solid rgba(0,0,0,0.07);box-shadow:var(--shadow);}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;margin-bottom:4px;}
+.stat-lbl{font-size:0.8rem;color:#666;font-weight:500;}
+.stat-chg{font-size:0.75rem;font-weight:600;margin-top:4px;}
+.chg-up{color:#2E7D32;}
+.chg-down{color:#C62828;}
+
+/* ===== TABLE ===== */
+.tbl-wrap{background:#fff;border-radius:var(--radius);border:1px solid rgba(0,0,0,0.08);overflow:hidden;box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;}
+th{background:var(--cream2);padding:12px 16px;text-align:left;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;color:#555;font-weight:700;}
+td{padding:13px 16px;font-size:0.88rem;border-top:1px solid rgba(0,0,0,0.05);}
+tr:hover td{background:rgba(0,0,0,0.015);}
+.td-name{font-weight:600;color:var(--ink);}
+.status{display:inline-block;padding:3px 10px;border-radius:20px;font-size:0.72rem;font-weight:700;}
+.st-active{background:#E8F5E9;color:#2E7D32;}
+.st-pending{background:#FFF8E1;color:#F57F17;}
+.st-shipped{background:#E3F2FD;color:#1565C0;}
+.st-done{background:#F3E5F5;color:#6A1B9A;}
+.st-cancelled{background:#FFEBEE;color:#C62828;}
+
+/* ===== FORMS & MODALS ===== */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);backdrop-filter:blur(4px);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;}
+.modal{background:#fff;border-radius:18px;padding:36px;max-width:500px;width:100%;position:relative;animation:mIn 0.28s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(0.94) translateY(16px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.modal-x{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:7px;background:var(--cream2);border:none;cursor:pointer;font-size:0.95rem;display:flex;align-items:center;justify-content:center;}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:6px;}
+.modal-sub{color:#666;font-size:0.86rem;margin-bottom:24px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:0.8rem;font-weight:700;color:#444;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.3px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:10px 14px;border:1.5px solid #DDD;border-radius:9px;font-family:'Instrument Sans',sans-serif;font-size:0.9rem;color:var(--ink);outline:none;transition:border-color 0.2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--leaf2);}
+.fg textarea{height:80px;resize:vertical;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+/* ===== PRODUCT PAGE ===== */
+.prod-detail{max-width:1100px;margin:0 auto;padding:40px 5%;display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start;}
+.pd-img{background:var(--cream2);border-radius:16px;height:320px;display:flex;align-items:center;justify-content:center;font-size:7rem;position:relative;}
+.pd-info{}
+.pd-title{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;margin-bottom:8px;}
+.pd-origin{font-size:0.82rem;color:#888;margin-bottom:16px;}
+.pd-price{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:700;margin-bottom:4px;}
+.pd-moq{font-size:0.82rem;color:#666;margin-bottom:20px;}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0;}
+.spec-item{background:var(--cream2);padding:10px 14px;border-radius:9px;}
+.spec-k{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.4px;color:#888;margin-bottom:3px;}
+.spec-v{font-size:0.88rem;font-weight:700;color:var(--ink);}
+
+/* ===== CART ===== */
+.cart-panel{position:fixed;right:0;top:0;bottom:0;width:360px;background:#fff;box-shadow:-6px 0 40px rgba(0,0,0,0.14);z-index:1500;transform:translateX(100%);transition:transform 0.3s ease;display:flex;flex-direction:column;}
+.cart-panel.open{transform:translateX(0);}
+.cart-head{padding:20px;border-bottom:1px solid #EEE;display:flex;justify-content:space-between;align-items:center;}
+.cart-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;}
+.cart-close{background:var(--cream2);border:none;width:30px;height:30px;border-radius:7px;cursor:pointer;}
+.cart-items{flex:1;overflow-y:auto;padding:16px;}
+.cart-item{display:flex;gap:14px;padding:12px;background:var(--cream);border-radius:10px;margin-bottom:10px;align-items:center;}
+.ci-icon{font-size:2rem;background:#fff;width:48px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ci-info{flex:1;}
+.ci-name{font-weight:700;font-size:0.88rem;margin-bottom:2px;}
+.ci-price{font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--leaf);}
+.ci-rm{background:none;border:none;color:#C62828;cursor:pointer;font-size:1rem;}
+.qty-ctrl{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.qty-btn{width:24px;height:24px;border-radius:6px;background:var(--cream2);border:none;cursor:pointer;font-weight:700;font-size:0.9rem;}
+.qty-val{font-family:'JetBrains Mono',monospace;font-size:0.85rem;font-weight:700;min-width:20px;text-align:center;}
+.cart-foot{padding:20px;border-top:1px solid #EEE;}
+.cart-total{display:flex;justify-content:space-between;font-weight:700;font-size:1rem;margin-bottom:14px;}
+
+/* ===== FARMER SPECIFIC ===== */
+.sell-form-wrap{background:#fff;border-radius:var(--radius);padding:28px;border:1px solid rgba(0,0,0,0.08);box-shadow:var(--shadow);max-width:700px;}
+.price-tag-big{font-family:'JetBrains Mono',monospace;font-size:2.5rem;font-weight:700;color:var(--leaf2);}
+.mandi-card{background:#fff;border-radius:var(--radius);padding:18px;border:1px solid rgba(0,0,0,0.08);display:flex;justify-content:space-between;align-items:center;}
+.mandi-name{font-weight:700;margin-bottom:3px;}
+.mandi-price{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--leaf2);}
+.mandi-chg{font-size:0.75rem;font-weight:600;}
+.tip-card{background:linear-gradient(135deg,var(--leaf),var(--leaf2));color:#fff;border-radius:var(--radius);padding:22px;}
+.tip-card h4{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;margin-bottom:6px;}
+.tip-card p{font-size:0.84rem;opacity:0.82;line-height:1.6;}
+
+/* ===== ADMIN ===== */
+.admin-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 62px);}
+.admin-sidebar{background:var(--ink2);padding:20px 0;position:sticky;top:62px;height:calc(100vh - 62px);overflow-y:auto;}
+.admin-menu{list-style:none;}
+.admin-menu li{margin-bottom:2px;}
+.admin-menu a{display:flex;align-items:center;gap:10px;padding:11px 20px;color:rgba(255,255,255,0.65);text-decoration:none;font-size:0.87rem;font-weight:500;transition:all 0.2s;cursor:pointer;border-left:3px solid transparent;}
+.admin-menu a:hover,.admin-menu a.active{color:#fff;background:rgba(255,255,255,0.07);border-left-color:var(--gold2);}
+.admin-menu .menu-section{padding:16px 20px 8px;font-size:0.68rem;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,0.3);font-weight:700;}
+.admin-main{background:var(--cream);padding:32px;overflow-x:hidden;}
+.admin-panel{display:none;}
+.admin-panel.active{display:block;}
+
+/* ===== CHARTS (CSS only) ===== */
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding:10px 0;}
+.bar{flex:1;border-radius:6px 6px 0 0;min-width:20px;position:relative;cursor:pointer;transition:opacity 0.2s;}
+.bar:hover{opacity:0.8;}
+.bar-label{text-align:center;font-size:0.68rem;color:#888;margin-top:6px;}
+.chart-wrap{background:#fff;border-radius:var(--radius);padding:22px;border:1px solid rgba(0,0,0,0.07);}
+.chart-title{font-weight:700;font-size:0.92rem;margin-bottom:16px;}
+
+/* ===== HERO STATS ===== */
+.hero-stats-row{display:flex;gap:28px;margin-top:40px;padding-top:30px;border-top:1px solid rgba(255,255,255,0.1);}
+.hstat{}.hstat-n{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--gold2);}
+.hstat-l{font-size:0.75rem;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:0.5px;margin-top:2px;}
+
+/* ===== CATEGORIES ===== */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;}
+.cat-c{background:#fff;border-radius:var(--radius);padding:20px 12px;text-align:center;cursor:pointer;border:2px solid transparent;transition:all 0.22s;box-shadow:0 2px 10px rgba(0,0,0,0.05);}
+.cat-c:hover{border-color:var(--leaf3);transform:translateY(-3px);box-shadow:0 7px 20px rgba(30,81,40,0.12);}
+.cat-emoji{font-size:2rem;margin-bottom:8px;}
+.cat-lbl{font-weight:700;font-size:0.82rem;color:var(--ink);margin-bottom:3px;}
+.cat-cnt{font-size:0.72rem;color:#888;}
+
+/* ===== NOTIFY TOAST ===== */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink2);color:#fff;padding:14px 22px;border-radius:10px;font-size:0.88rem;font-weight:600;z-index:9999;transform:translateY(80px);opacity:0;transition:all 0.3s;pointer-events:none;max-width:320px;border-left:4px solid var(--leaf3);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ===== MISC ===== */
+.divider{height:1px;background:rgba(0,0,0,0.07);margin:8px 0;}
+.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+.tag{padding:4px 11px;background:var(--cream2);border-radius:20px;font-size:0.78rem;color:#555;cursor:pointer;border:1px solid rgba(0,0,0,0.08);transition:all 0.18s;}
+.tag:hover{background:var(--leaf3);color:#fff;border-color:var(--leaf3);}
+.country-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px;}
+.cc{display:flex;align-items:center;gap:6px;background:var(--cream2);border:1px solid rgba(0,0,0,0.08);padding:7px 15px;border-radius:50px;font-size:0.82rem;color:#444;cursor:pointer;font-weight:500;transition:all 0.2s;}
+.cc:hover{background:var(--ink2);color:#fff;}
+.green-hero-sec{background:linear-gradient(135deg,var(--leaf),var(--leaf2));color:#fff;border-radius:var(--radius);padding:36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
+.ghs-left h3{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:8px;}
+.ghs-left p{opacity:0.8;font-size:0.9rem;max-width:400px;line-height:1.6;}
+.info-box{background:var(--cream2);border-radius:var(--radius);padding:20px;border-left:4px solid var(--leaf3);}
+.info-box h4{font-weight:700;margin-bottom:6px;font-size:0.9rem;}
+.info-box p{font-size:0.83rem;color:#555;line-height:1.6;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:36px;}
+  .hero-showcase{display:none;}
+  .admin-layout{grid-template-columns:1fr;}
+  .admin-sidebar{display:none;}
+  .lnav-links{display:none;}
+  .prod-detail{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .hero-portals{gap:9px;}
+  .frow{grid-template-columns:1fr;}
+  .hero-stats-row{flex-wrap:wrap;gap:16px;}
+  .stat-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== TOAST ===================== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===================== LANDING PAGE ===================== -->
+<div class="page active" id="page-landing">
+  <nav class="lnav">
+    <div class="logo-wrap" onclick="goPage('landing')">
+      <div class="logo-mark">🌾</div>
+      <div class="logo-text">Bharat<span>Agro</span></div>
+    </div>
+    <ul class="lnav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#products-sec">Products</a></li>
+      <li><a href="#countries-sec">Export Markets</a></li>
+      <li><a href="#how-sec">How It Works</a></li>
+    </ul>
+    <div class="lnav-right">
+      <button class="nbtn nbtn-ghost" onclick="openModal('login-modal')">Login</button>
+      <button class="nbtn nbtn-green" onclick="openModal('register-modal')">Register Free</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg-grad"></div>
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">🇮🇳 India's Complete Agri Trade Platform</div>
+        <h1>One Platform.<br><em>Three Portals.</em>Global Reach.</h1>
+        <p class="hero-sub">Whether you're a global importer buying bulk, an Indian customer shopping retail, or a farmer supplying produce — BharatAgro connects everyone in India's agricultural supply chain.</p>
+        <div class="hero-portals">
+          <div class="portal-btn pb-global" onclick="goPage('global')">
+            <div class="pb-icon">🌍</div>
+            <div>
+              <div class="pb-label">International Buyers</div>
+              <div class="pb-title">Global Buyer Portal</div>
+              <div class="pb-desc">Bulk B2B — spices, grains, fresh produce, min 1 MT orders</div>
+            </div>
+            <div class="pb-arrow">→</div>
+          </div>
+          <div class="portal-btn pb-india" onclick="goPage('india')">
+            <div class="pb-icon">🛒</div>
+            <div>
+              <div class="pb-label">Indian Customers</div>
+              <div class="pb-title">India Retail Portal</div>
+              <div class="pb-desc">Shop premium agri products — delivered pan India</div>
+            </div>
+            <div class="pb-arrow">→</div>
+          </div>
+          <div class="portal-btn pb-farmer" onclick="goPage('farmer')">
+            <div class="pb-icon">👨‍🌾</div>
+            <div>
+              <div class="pb-label">Farmers & Wholesalers</div>
+              <div class="pb-title">Supplier Portal</div>
+              <div class="pb-desc">Sell your produce directly — get best prices, fast payment</div>
+            </div>
+            <div class="pb-arrow">→</div>
+          </div>
+          <div class="portal-btn pb-admin" onclick="goPage('admin')">
+            <div class="pb-icon">⚙️</div>
+            <div>
+              <div class="pb-label">Business Owner</div>
+              <div class="pb-title">Admin Dashboard</div>
+              <div class="pb-desc">Full control — orders, products, users, analytics</div>
+            </div>
+            <div class="pb-arrow">→</div>
+          </div>
+        </div>
+        <div class="hero-stats-row">
+          <div class="hstat"><div class="hstat-n">15K+</div><div class="hstat-l">Registered Users</div></div>
+          <div class="hstat"><div class="hstat-n">150+</div><div class="hstat-l">Export Countries</div></div>
+          <div class="hstat"><div class="hstat-n">₹6200Cr</div><div class="hstat-l">Trade Volume</div></div>
+          <div class="hstat"><div class="hstat-n">8200+</div><div class="hstat-l">Farmers Onboard</div></div>
+        </div>
+      </div>
+      <div class="hero-showcase">
+        <div class="hs-card"><div class="hs-icon">🌶️</div><div class="hs-name">Guntur Red Chilli</div><div class="hs-price">$1,200/MT</div><span class="hs-tag">EXPORT READY</span></div>
+        <div class="hs-card"><div class="hs-icon">🍚</div><div class="hs-name">Basmati Rice 1121</div><div class="hs-price">$950/MT</div><span class="hs-tag">PREMIUM</span></div>
+        <div class="hs-card"><div class="hs-icon">💛</div><div class="hs-name">Turmeric Finger</div><div class="hs-price">$1,800/MT</div><span class="hs-tag">ORGANIC</span></div>
+        <div class="hs-card"><div class="hs-icon">🧅</div><div class="hs-name">Nashik Red Onion</div><div class="hs-price">$280/MT</div><span class="hs-tag">FRESH</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST -->
+  <div class="trust" id="about">
+    <div class="ti">✅ APEDA Certified</div>
+    <div class="ti">🏛️ Ministry of Commerce Partner</div>
+    <div class="ti">🔐 Secure Trade Finance</div>
+    <div class="ti">📦 End-to-End Logistics</div>
+    <div class="ti">⭐ ISO 9001:2015</div>
+    <div class="ti">🌿 100% Quality Assured</div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <div class="sec" id="products-sec">
+    <div class="ctr">
+      <div class="row">
+        <div>
+          <div class="sec-tag" style="background:#E8F5E9;color:#2E7D32;">Our Products</div>
+          <div class="sec-title" style="color:var(--ink)">Every Agri Category,<br>All in One Place</div>
+        </div>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-c"><div class="cat-emoji">🌶️</div><div class="cat-lbl">Spices</div><div class="cat-cnt">2,400+ items</div></div>
+        <div class="cat-c"><div class="cat-emoji">🍚</div><div class="cat-lbl">Rice & Grains</div><div class="cat-cnt">1,800+ items</div></div>
+        <div class="cat-c"><div class="cat-emoji">🧅</div><div class="cat-lbl">Vegetables</div><div class="cat-cnt">950+ items</div></div>
+        <div class="cat-c"><div class="cat-emoji">🥭</div><div class="cat-lbl">Fruits</div><div class="cat-cnt">640+ items</div></div>
+        <div class="cat-c"><div class="cat-emoji">🌾</div><div class="cat-lbl">Pulses & Dal</div><div class="cat-cnt">720+ items</div></div>
+        <div class="cat-c"><div class="cat-emoji">🫒</div><div class="cat-lbl">Oilseeds</div><div class="cat-cnt">380+ items</div></div>
+        <div class="cat-c"><div class="cat-emoji">🍵</div><div class="cat-lbl">Tea & Coffee</div><div class="cat-cnt">290+ items</div></div>
+        <div class="cat-c"><div class="cat-emoji">🌿</div><div class="cat-lbl">Organic</div><div class="cat-cnt">880+ items</div></div>
+        <div class="cat-c"><div class="cat-emoji">🍬</div><div class="cat-lbl">Sugar & Jaggery</div><div class="cat-cnt">210+ items</div></div>
+        <div class="cat-c"><div class="cat-emoji">🥜</div><div class="cat-lbl">Dry Fruits</div><div class="cat-cnt">420+ items</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPORT COUNTRIES -->
+  <div class="sec" style="background:var(--ink2);" id="countries-sec">
+    <div class="ctr">
+      <div class="sec-tag" style="background:rgba(245,188,0,0.15);color:var(--gold2);">Global Markets</div>
+      <div class="sec-title" style="color:#fff;">We Export to 150+ Countries</div>
+      <p class="sec-sub" style="color:rgba(255,255,255,0.55);">Our bulk agri exports reach every major continent with full documentation and logistics support.</p>
+      <div class="country-chips">
+        <div class="cc">🇺🇸 USA</div><div class="cc">🇬🇧 UK</div><div class="cc">🇦🇪 UAE</div>
+        <div class="cc">🇸🇦 Saudi Arabia</div><div class="cc">🇩🇪 Germany</div><div class="cc">🇯🇵 Japan</div>
+        <div class="cc">🇦🇺 Australia</div><div class="cc">🇨🇦 Canada</div><div class="cc">🇸🇬 Singapore</div>
+        <div class="cc">🇲🇾 Malaysia</div><div class="cc">🇳🇱 Netherlands</div><div class="cc">🇿🇦 South Africa</div>
+        <div class="cc">🇧🇷 Brazil</div><div class="cc">🇫🇷 France</div><div class="cc">🇰🇷 South Korea</div>
+        <div class="cc">🇮🇩 Indonesia</div><div class="cc">🇳🇬 Nigeria</div><div class="cc">🇪🇬 Egypt</div>
+        <div class="cc">🌍 + 132 More</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="sec" id="how-sec">
+    <div class="ctr">
+      <div class="sec-tag" style="background:#FFF3E0;color:#E65100;">Simple Process</div>
+      <div class="sec-title">How BharatAgro Works</div>
+      <div class="g3" style="margin-top:36px;">
+        <div class="card" style="padding:24px;border-top:4px solid #1565C0;">
+          <div style="font-size:2rem;margin-bottom:12px;">🌍</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;margin-bottom:8px;">For Global Buyers</div>
+          <p style="font-size:0.85rem;color:#666;line-height:1.6;">Browse bulk products → Send inquiry → Get price quote → Confirm order → Ship globally with full docs</p>
+        </div>
+        <div class="card" style="padding:24px;border-top:4px solid #C62828;">
+          <div style="font-size:2rem;margin-bottom:12px;">🛒</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;margin-bottom:8px;">For Indian Customers</div>
+          <p style="font-size:0.85rem;color:#666;line-height:1.6;">Shop premium agri products → Add to cart → Pay online → Get delivered pan India in 2–5 days</p>
+        </div>
+        <div class="card" style="padding:24px;border-top:4px solid #2D7A3A;">
+          <div style="font-size:2rem;margin-bottom:12px;">👨‍🌾</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;margin-bottom:8px;">For Farmers / Wholesalers</div>
+          <p style="font-size:0.85rem;color:#666;line-height:1.6;">Register free → List your produce → Get order from BharatAgro → Pickup arranged → Get paid within 48hrs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="background:var(--ink);color:rgba(255,255,255,0.6);padding:50px 5% 24px;">
+    <div class="ctr" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px;flex-wrap:wrap;">
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:#fff;margin-bottom:10px;">Bharat<span style="color:var(--gold2);">Agro</span></div>
+        <p style="font-size:0.85rem;line-height:1.7;max-width:260px;">India's complete agri trade platform connecting farmers, Indian consumers, and global buyers in one ecosystem.</p>
+      </div>
+      <div>
+        <div style="color:#fff;font-weight:700;font-size:0.88rem;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px;">Portals</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:0.83rem;">
+          <a style="color:rgba(255,255,255,0.55);text-decoration:none;cursor:pointer;" onclick="goPage('global')">Global Buyer Portal</a>
+          <a style="color:rgba(255,255,255,0.55);text-decoration:none;cursor:pointer;" onclick="goPage('india')">India Retail Portal</a>
+          <a style="color:rgba(255,255,255,0.55);text-decoration:none;cursor:pointer;" onclick="goPage('farmer')">Farmer / Supplier</a>
+          <a style="color:rgba(255,255,255,0.55);text-decoration:none;cursor:pointer;" onclick="goPage('admin')">Admin Dashboard</a>
+        </div>
+      </div>
+      <div>
+        <div style="color:#fff;font-weight:700;font-size:0.88rem;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px;">Products</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:0.83rem;">
+          <span>Spices & Herbs</span><span>Rice & Grains</span><span>Fresh Produce</span><span>Pulses & Dal</span><span>Tea & Coffee</span>
+        </div>
+      </div>
+      <div>
+        <div style="color:#fff;font-weight:700;font-size:0.88rem;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px;">Company</div>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:0.83rem;">
+          <span>About Us</span><span>Contact</span><span>APEDA Info</span><span>Export Guide</span><span>Careers</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.08);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:0.78rem;">
+      <span>© 2025 BharatAgro. Made with 🌾 in India.</span>
+      <span>Privacy Policy · Terms · Sitemap</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== GLOBAL BUYER PORTAL ===================== -->
+<div class="page" id="page-global">
+  <div class="portal-header ph-global">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="logo-wrap" onclick="goPage('landing')" style="gap:8px;">
+        <div class="logo-mark" style="width:32px;height:32px;font-size:15px;">🌾</div>
+        <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:#fff;">BharatAgro <span style="color:#90CAF9;">Global</span></span>
+      </div>
+      <div style="width:1px;height:22px;background:rgba(255,255,255,0.2);"></div>
+      <ul class="ph-nav">
+        <li><a onclick="showGlobalSection('products')">All Products</a></li>
+        <li><a onclick="showGlobalSection('categories')">Categories</a></li>
+        <li><a onclick="showGlobalSection('suppliers')">About Us</a></li>
+        <li><a onclick="showGlobalSection('inquiry')">Send Inquiry</a></li>
+      </ul>
+    </div>
+    <div class="ph-right">
+      <div class="ph-userbadge"><div class="ph-avatar">🌍</div> International Buyer</div>
+      <button class="ph-back" onclick="goPage('landing')">← Back</button>
+    </div>
+  </div>
+
+  <!-- GLOBAL HERO BANNER -->
+  <div id="gs-products">
+  <div style="background:linear-gradient(135deg,#0D2B6B,#1565C0,#0D47A1);padding:60px 5%;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 40px);background-size:40px 40px;"></div>
+    <div class="ctr" style="position:relative;z-index:1;">
+      <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#90CAF9;margin-bottom:12px;">🌍 Wholesale B2B Export Platform</div>
+      <div style="font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,3rem);font-weight:800;color:#fff;margin-bottom:14px;letter-spacing:-0.5px;">Premium Indian Agri Products<br>for Global Buyers</div>
+      <p style="color:rgba(255,255,255,0.65);max-width:520px;line-height:1.7;margin-bottom:28px;font-size:0.96rem;">Direct from India's finest farms. All exports APEDA certified, with full phytosanitary documentation, freight support, and trade finance options.</p>
+      <div style="display:flex;background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border-radius:10px;overflow:hidden;max-width:600px;border:1px solid rgba(255,255,255,0.15);">
+        <select style="padding:0 14px;background:transparent;border:none;outline:none;color:#fff;font-family:'Instrument Sans',sans-serif;font-size:0.88rem;min-width:150px;border-right:1px solid rgba(255,255,255,0.2);">
+          <option style="color:#000;">All Categories</option>
+          <option style="color:#000;">Spices</option>
+          <option style="color:#000;">Grains</option>
+          <option style="color:#000;">Fresh Produce</option>
+          <option style="color:#000;">Pulses</option>
+        </select>
+        <input style="flex:1;padding:14px 18px;background:transparent;border:none;outline:none;color:#fff;font-family:'Instrument Sans',sans-serif;font-size:0.9rem;" placeholder="Search spices, rice, onion...">
+        <button style="padding:14px 24px;background:#1565C0;border:none;color:#fff;font-weight:700;cursor:pointer;font-size:0.88rem;font-family:'Instrument Sans',sans-serif;border-left:1px solid rgba(255,255,255,0.2);">Search</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+        <span style="font-size:0.78rem;color:rgba(255,255,255,0.4);">Popular:</span>
+        <span class="tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);border-color:rgba(255,255,255,0.15);">Basmati Rice</span>
+        <span class="tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);border-color:rgba(255,255,255,0.15);">Turmeric</span>
+        <span class="tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);border-color:rgba(255,255,255,0.15);">Red Chilli</span>
+        <span class="tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);border-color:rgba(255,255,255,0.15);">Cumin</span>
+        <span class="tag" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);border-color:rgba(255,255,255,0.15);">Onion</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST ROW -->
+  <div style="background:#fff;padding:14px 5%;border-bottom:1px solid #EEE;display:flex;gap:28px;flex-wrap:wrap;justify-content:center;">
+    <div class="ti" style="color:#1565C0;">🚢 FOB / CIF / CFR Available</div>
+    <div class="ti" style="color:#1565C0;">📄 Full Export Documentation</div>
+    <div class="ti" style="color:#1565C0;">💰 LC / TT / Escrow Payment</div>
+    <div class="ti" style="color:#1565C0;">🧪 Lab Tested & Certified</div>
+    <div class="ti" style="color:#1565C0;">📦 Custom Packaging Available</div>
+  </div>
+
+  <div class="sec">
+    <div class="ctr">
+      <div class="row">
+        <div>
+          <div class="sec-tag" style="background:#E3F2FD;color:#1565C0;">Featured Bulk Products</div>
+          <div class="sec-title">Top Export Commodities</div>
+        </div>
+        <button class="btn btn-primary-blue" onclick="openModal('inquiry-modal')">📋 Request Custom Quote</button>
+      </div>
+      <div class="g2">
+        <div class="card" onclick="openModal('inquiry-modal')" style="cursor:pointer;">
+          <div class="card-img" style="background:linear-gradient(135deg,#FBE9E7,#FFCCBC);">🌶️<span class="badge badge-organic card-badge-abs">Organic</span></div>
+          <div class="card-body">
+            <div class="card-origin">📍 Guntur, Andhra Pradesh</div>
+            <div class="card-name">Guntur Sannam Red Chilli (S4)</div>
+            <div class="card-spec">Moisture ≤12% · Aflatoxin tested · FSSAI certified · Custom grading available</div>
+            <div class="card-foot">
+              <div><div class="card-price" style="color:#1565C0;">$1,200/MT</div><div class="card-moq">MOQ: 5 MT · FCL Available</div></div>
+              <button class="btn btn-primary-blue btn-sm">Inquire</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" onclick="openModal('inquiry-modal')" style="cursor:pointer;">
+          <div class="card-img" style="background:linear-gradient(135deg,#FFFDE7,#FFF9C4);">🍚<span class="badge badge-premium card-badge-abs">Premium</span></div>
+          <div class="card-body">
+            <div class="card-origin">📍 Punjab / Haryana</div>
+            <div class="card-name">Basmati Rice 1121 Extra Long Grain</div>
+            <div class="card-spec">Aged 2 yrs · 8.5mm+ grain · APEDA certified · Milled / Raw available</div>
+            <div class="card-foot">
+              <div><div class="card-price" style="color:#1565C0;">$950/MT</div><div class="card-moq">MOQ: 25 MT · FCL Available</div></div>
+              <button class="btn btn-primary-blue btn-sm">Inquire</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" onclick="openModal('inquiry-modal')" style="cursor:pointer;">
+          <div class="card-img" style="background:linear-gradient(135deg,#FFFDE7,#FFE57F);">💛<span class="badge badge-organic card-badge-abs">Organic</span></div>
+          <div class="card-body">
+            <div class="card-origin">📍 Erode, Tamil Nadu</div>
+            <div class="card-name">Turmeric Finger – Lakadong Grade</div>
+            <div class="card-spec">Curcumin ≥5% · EU Organic cert · Finger & Powder available</div>
+            <div class="card-foot">
+              <div><div class="card-price" style="color:#1565C0;">$1,800/MT</div><div class="card-moq">MOQ: 2 MT</div></div>
+              <button class="btn btn-primary-blue btn-sm">Inquire</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" onclick="openModal('inquiry-modal')" style="cursor:pointer;">
+          <div class="card-img" style="background:linear-gradient(135deg,#FCE4EC,#F8BBD0);">🧅</div>
+          <div class="card-body">
+            <div class="card-origin">📍 Nashik, Maharashtra</div>
+            <div class="card-name">Fresh Red Onion – Export Grade</div>
+            <div class="card-spec">40–80mm · Low moisture · Year-round supply · 25kg net bags</div>
+            <div class="card-foot">
+              <div><div class="card-price" style="color:#1565C0;">$280/MT</div><div class="card-moq">MOQ: 10 MT</div></div>
+              <button class="btn btn-primary-blue btn-sm">Inquire</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" onclick="openModal('inquiry-modal')" style="cursor:pointer;">
+          <div class="card-img" style="background:linear-gradient(135deg,#E8F5E9,#C8E6C9);">🌿<span class="badge badge-organic card-badge-abs">Organic</span></div>
+          <div class="card-body">
+            <div class="card-origin">📍 Unjha, Gujarat</div>
+            <div class="card-name">Cumin Seeds (Jeera) – Machine Cleaned</div>
+            <div class="card-spec">99% purity · No pesticide residue · 25kg PP bags</div>
+            <div class="card-foot">
+              <div><div class="card-price" style="color:#1565C0;">$3,500/MT</div><div class="card-moq">MOQ: 1 MT</div></div>
+              <button class="btn btn-primary-blue btn-sm">Inquire</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" onclick="openModal('inquiry-modal')" style="cursor:pointer;">
+          <div class="card-img" style="background:linear-gradient(135deg,#E8F5E9,#A5D6A7);">🥭<span class="badge badge-premium card-badge-abs">GI Tagged</span></div>
+          <div class="card-body">
+            <div class="card-origin">📍 Ratnagiri, Maharashtra</div>
+            <div class="card-name">Alphonso Mango – GI Certified</div>
+            <div class="card-spec">250–350g fruit · Pulp & Fresh · Air & sea freight</div>
+            <div class="card-foot">
+              <div><div class="card-price" style="color:#1565C0;">$3,200/MT</div><div class="card-moq">MOQ: 1 MT</div></div>
+              <button class="btn btn-primary-blue btn-sm">Inquire</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INQUIRY CTA -->
+      <div class="green-hero-sec" style="background:linear-gradient(135deg,#0D2B6B,#1565C0);margin-top:40px;">
+        <div class="ghs-left">
+          <h3>Can't Find What You Need?</h3>
+          <p>We source any Indian agricultural commodity. Send us your requirements and we'll respond within 4 business hours with pricing, availability, and samples.</p>
+        </div>
+        <button class="btn" style="background:#fff;color:#1565C0;font-weight:700;padding:14px 28px;font-size:0.95rem;flex-shrink:0;" onclick="openModal('inquiry-modal')">📋 Send Custom Inquiry</button>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- ===================== INDIA RETAIL PORTAL ===================== -->
+<div class="page" id="page-india">
+  <!-- Cart Panel -->
+  <div class="cart-panel" id="cart-panel">
+    <div class="cart-head">
+      <div class="cart-title">🛒 My Cart (<span id="cart-count">0</span>)</div>
+      <button class="cart-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div style="text-align:center;padding:40px;color:#999;">Your cart is empty</div>
+    </div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Total</span><span id="cart-total">₹0</span></div>
+      <button class="btn btn-primary-red btn-full" onclick="openModal('checkout-modal')">Proceed to Checkout →</button>
+    </div>
+  </div>
+
+  <div class="portal-header ph-india">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="logo-wrap" onclick="goPage('landing')" style="gap:8px;">
+        <div class="logo-mark" style="width:32px;height:32px;font-size:15px;">🌾</div>
+        <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:#fff;">BharatAgro <span style="color:#EF9A9A;">India</span></span>
+      </div>
+      <div style="width:1px;height:22px;background:rgba(255,255,255,0.2);"></div>
+      <ul class="ph-nav">
+        <li><a>Shop</a></li>
+        <li><a>Categories</a></li>
+        <li><a>Organic</a></li>
+        <li><a>Offers</a></li>
+        <li><a onclick="openModal('track-modal')">Track Order</a></li>
+      </ul>
+    </div>
+    <div class="ph-right">
+      <button onclick="toggleCart()" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:#fff;padding:7px 16px;border-radius:8px;cursor:pointer;font-family:'Instrument Sans',sans-serif;font-size:0.84rem;font-weight:600;">🛒 Cart (<span id="cart-count-nav">0</span>)</button>
+      <button class="ph-back" onclick="goPage('landing')">← Back</button>
+    </div>
+  </div>
+
+  <!-- INDIA HERO -->
+  <div style="background:linear-gradient(135deg,#7B1818,#C62828,#B71C1C);padding:50px 5%;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;opacity:0.05;background-image:repeating-linear-gradient(0deg,#fff 0,#fff 1px,transparent 0,transparent 30px),repeating-linear-gradient(90deg,#fff 0,#fff 1px,transparent 0,transparent 30px);"></div>
+    <div class="ctr" style="position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;">
+      <div>
+        <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#FFCDD2;margin-bottom:10px;">🇮🇳 Pan India Delivery</div>
+        <div style="font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3vw,2.6rem);font-weight:800;color:#fff;margin-bottom:12px;letter-spacing:-0.5px;">Farm-Fresh Agri Products<br>Delivered to Your Door</div>
+        <p style="color:rgba(255,255,255,0.65);margin-bottom:22px;font-size:0.92rem;">Premium quality spices, grains, pulses and fresh produce. Direct from farms, no middlemen.</p>
+        <div style="display:flex;background:rgba(255,255,255,0.12);border-radius:9px;overflow:hidden;max-width:500px;border:1px solid rgba(255,255,255,0.2);">
+          <input style="flex:1;padding:13px 18px;background:transparent;border:none;outline:none;color:#fff;font-family:'Instrument Sans',sans-serif;font-size:0.9rem;" placeholder="Search spices, rice, dal, oil...">
+          <button style="padding:13px 22px;background:#C62828;border:none;color:#fff;font-weight:700;cursor:pointer;font-family:'Instrument Sans',sans-serif;">Search</button>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.1);border-radius:14px;padding:20px;min-width:200px;text-align:center;border:1px solid rgba(255,255,255,0.15);">
+        <div style="font-size:2rem;margin-bottom:8px;">🎁</div>
+        <div style="color:#fff;font-weight:800;font-size:0.95rem;margin-bottom:4px;">First Order 15% OFF</div>
+        <div style="color:rgba(255,255,255,0.6);font-size:0.78rem;margin-bottom:12px;">Use code: BHARAT15</div>
+        <button class="btn btn-primary-red" style="width:100%;background:#fff;color:#C62828;" onclick="openModal('register-modal')">Claim Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES ROW -->
+  <div style="background:#fff;padding:24px 5%;border-bottom:1px solid #EEE;">
+    <div class="ctr" style="display:flex;gap:16px;overflow-x:auto;padding-bottom:4px;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:70px;">
+        <div style="width:52px;height:52px;background:#FBE9E7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px solid #FFCCBC;">🌶️</div>
+        <span style="font-size:0.72rem;font-weight:600;color:#444;white-space:nowrap;">Spices</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:70px;">
+        <div style="width:52px;height:52px;background:#FFFDE7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px solid #FFF176;">🍚</div>
+        <span style="font-size:0.72rem;font-weight:600;color:#444;white-space:nowrap;">Rice</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:70px;">
+        <div style="width:52px;height:52px;background:#E8F5E9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px solid #A5D6A7;">🌾</div>
+        <span style="font-size:0.72rem;font-weight:600;color:#444;white-space:nowrap;">Pulses</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:70px;">
+        <div style="width:52px;height:52px;background:#FFF8E1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px solid #FFE082;">🫒</div>
+        <span style="font-size:0.72rem;font-weight:600;color:#444;white-space:nowrap;">Oils</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:70px;">
+        <div style="width:52px;height:52px;background:#FCE4EC;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px solid #F48FB1;">🥭</div>
+        <span style="font-size:0.72rem;font-weight:600;color:#444;white-space:nowrap;">Fruits</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:70px;">
+        <div style="width:52px;height:52px;background:#E0F2F1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px solid #80CBC4;">🍵</div>
+        <span style="font-size:0.72rem;font-weight:600;color:#444;white-space:nowrap;">Tea</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:70px;">
+        <div style="width:52px;height:52px;background:#F3E5F5;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px solid #CE93D8;">🍬</div>
+        <span style="font-size:0.72rem;font-weight:600;color:#444;white-space:nowrap;">Jaggery</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:70px;">
+        <div style="width:52px;height:52px;background:#E8F5E9;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px solid #A5D6A7;">🌿</div>
+        <span style="font-size:0.72rem;font-weight:600;color:#444;white-space:nowrap;">Organic</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-sm" style="background:var(--cream);">
+    <div class="ctr">
+      <!-- FEATURED PRODUCTS -->
+      <div class="sec-tag" style="background:#FFEBEE;color:#C62828;">Best Sellers</div>
+      <div class="sec-title" style="margin-bottom:24px;">Shop Premium Products</div>
+      <div class="g3" id="india-products-grid">
+        <!-- Products injected by JS -->
+      </div>
+      <!-- OFFER BANNERS -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;">
+        <div style="background:linear-gradient(135deg,#1B5E20,#2E7D32);border-radius:14px;padding:24px;color:#fff;display:flex;gap:14px;align-items:center;">
+          <div style="font-size:2.5rem;">🌿</div>
+          <div><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;margin-bottom:4px;">100% Organic Range</div><div style="font-size:0.82rem;opacity:0.8;">Certified organic products from verified farms. No chemicals, no preservatives.</div></div>
+        </div>
+        <div style="background:linear-gradient(135deg,#E65100,#FF6D00);border-radius:14px;padding:24px;color:#fff;display:flex;gap:14px;align-items:center;">
+          <div style="font-size:2.5rem;">🚚</div>
+          <div><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;margin-bottom:4px;">Free Delivery above ₹999</div><div style="font-size:0.82rem;opacity:0.8;">Pan India delivery in 2–5 working days. Express delivery available.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FARMER / SUPPLIER PORTAL ===================== -->
+<div class="page" id="page-farmer">
+  <div class="portal-header ph-farmer">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="logo-wrap" onclick="goPage('landing')" style="gap:8px;">
+        <div class="logo-mark" style="width:32px;height:32px;font-size:15px;">🌾</div>
+        <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:#fff;">BharatAgro <span style="color:#A5D6A7;">Farmer</span></span>
+      </div>
+      <div style="width:1px;height:22px;background:rgba(255,255,255,0.2);"></div>
+      <ul class="ph-nav">
+        <li><a onclick="showFarmerSection('sell')">Sell Produce</a></li>
+        <li><a onclick="showFarmerSection('prices')">Live Prices</a></li>
+        <li><a onclick="showFarmerSection('orders')">My Orders</a></li>
+        <li><a onclick="showFarmerSection('support')">Support</a></li>
+      </ul>
+    </div>
+    <div class="ph-right">
+      <div class="ph-userbadge"><div class="ph-avatar">👨‍🌾</div> Farmer / Supplier</div>
+      <button class="ph-back" onclick="goPage('landing')">← Back</button>
+    </div>
+  </div>
+
+  <div class="sec-sm" id="farmer-sell">
+    <div class="ctr">
+      <!-- WELCOME BANNER -->
+      <div class="green-hero-sec" style="margin-bottom:32px;">
+        <div class="ghs-left">
+          <h3>👨‍🌾 Welcome, Farmer / Wholesaler!</h3>
+          <p>Sell your agri produce directly to BharatAgro — we buy in bulk, pay within 48 hours, and arrange pickup from your farm or warehouse. No middlemen, best prices guaranteed.</p>
+        </div>
+        <button class="btn" style="background:#fff;color:var(--leaf2);font-weight:700;padding:14px 28px;font-size:0.95rem;flex-shrink:0;" onclick="openModal('sell-modal')">+ List Your Produce</button>
+      </div>
+
+      <!-- STATS -->
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-num" style="color:var(--leaf2);">₹4.2L</div><div class="stat-lbl">Earned This Month</div><div class="stat-chg chg-up">↑ 18% vs last month</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:var(--leaf2);">14</div><div class="stat-lbl">Active Listings</div><div class="stat-chg chg-up">↑ 3 new this week</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:var(--leaf2);">8</div><div class="stat-lbl">Orders Completed</div><div class="stat-chg chg-up">↑ All on time</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:var(--leaf2);">48hr</div><div class="stat-lbl">Avg Payment Time</div><div class="stat-chg chg-up">↑ Guaranteed</div></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:10px;">
+        <!-- SELL FORM -->
+        <div class="sell-form-wrap">
+          <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:20px;">📦 Quick Sell Listing</div>
+          <div class="fg"><label>Product / Crop Name</label><input type="text" placeholder="e.g. Red Onion, Basmati Rice, Turmeric"></div>
+          <div class="frow">
+            <div class="fg"><label>Quantity (KG or MT)</label><input type="number" placeholder="e.g. 500 KG"></div>
+            <div class="fg"><label>Your Price (₹/KG)</label><input type="number" placeholder="e.g. 25"></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>Quality Grade</label>
+              <select><option>Select Grade</option><option>A Grade (Export)</option><option>B Grade (Retail)</option><option>C Grade (Processing)</option></select>
+            </div>
+            <div class="fg"><label>Location</label><input type="text" placeholder="District, State"></div>
+          </div>
+          <div class="fg"><label>Available From</label><input type="date"></div>
+          <button class="btn btn-primary-green btn-full" onclick="showToast('✅ Listing submitted! BharatAgro team will contact you within 2 hours.')">Submit Produce Listing</button>
+        </div>
+
+        <!-- LIVE MANDI PRICES -->
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:16px;">📈 Today's Mandi Prices</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="mandi-card">
+              <div><div class="mandi-name">Red Onion (Nashik)</div><div style="font-size:0.78rem;color:#888;">Maharashtra</div></div>
+              <div style="text-align:right;"><div class="mandi-price">₹22/kg</div><div class="mandi-chg chg-up">↑ ₹2 today</div></div>
+            </div>
+            <div class="mandi-card">
+              <div><div class="mandi-name">Basmati Rice (Amritsar)</div><div style="font-size:0.78rem;color:#888;">Punjab</div></div>
+              <div style="text-align:right;"><div class="mandi-price">₹68/kg</div><div class="mandi-chg chg-down">↓ ₹1 today</div></div>
+            </div>
+            <div class="mandi-card">
+              <div><div class="mandi-name">Red Chilli (Guntur)</div><div style="font-size:0.78rem;color:#888;">Andhra Pradesh</div></div>
+              <div style="text-align:right;"><div class="mandi-price">₹95/kg</div><div class="mandi-chg chg-up">↑ ₹5 today</div></div>
+            </div>
+            <div class="mandi-card">
+              <div><div class="mandi-name">Turmeric (Erode)</div><div style="font-size:0.78rem;color:#888;">Tamil Nadu</div></div>
+              <div style="text-align:right;"><div class="mandi-price">₹138/kg</div><div class="mandi-chg chg-up">↑ ₹8 today</div></div>
+            </div>
+            <div class="mandi-card">
+              <div><div class="mandi-name">Cumin (Unjha)</div><div style="font-size:0.78rem;color:#888;">Gujarat</div></div>
+              <div style="text-align:right;"><div class="mandi-price">₹280/kg</div><div class="mandi-chg chg-down">↓ ₹3 today</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIPS -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:28px;">
+        <div class="tip-card">
+          <h4>📷 Add Clear Photos</h4>
+          <p>Listings with photos get 3x more buyer interest. Add clear images of your produce.</p>
+        </div>
+        <div class="tip-card" style="background:linear-gradient(135deg,#1A237E,#283593);">
+          <h4>📄 Get FSSAI Cert</h4>
+          <p>Certified produce gets 40% better price. We help you get FSSAI registration free.</p>
+        </div>
+        <div class="tip-card" style="background:linear-gradient(135deg,#E65100,#F57F17);">
+          <h4>📦 Pack Properly</h4>
+          <p>Use standard 25kg / 50kg bags. Proper packing means zero deductions at pickup.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ADMIN DASHBOARD ===================== -->
+<div class="page" id="page-admin">
+  <div class="portal-header ph-admin">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div class="logo-wrap" onclick="goPage('landing')" style="gap:8px;">
+        <div class="logo-mark" style="width:32px;height:32px;font-size:15px;">🌾</div>
+        <span style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:#fff;">BharatAgro <span style="color:#FFD54F;">Admin</span></span>
+      </div>
+    </div>
+    <div class="ph-right">
+      <div class="ph-userbadge"><div class="ph-avatar">⚙️</div> Admin — Owner</div>
+      <button class="ph-back" onclick="goPage('landing')">← Back to Site</button>
+    </div>
+  </div>
+
+  <div class="admin-layout">
+    <div class="admin-sidebar">
+      <div style="padding:16px 20px 8px;font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:800;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;">Overview</div>
+      <ul class="admin-menu">
+        <li><a class="active" onclick="showAdminPanel('dashboard')">📊 Dashboard</a></li>
+        <li><a onclick="showAdminPanel('analytics')">📈 Analytics</a></li>
+      </ul>
+      <div class="menu-section">Products</div>
+      <ul class="admin-menu">
+        <li><a onclick="showAdminPanel('products')">🌾 All Products</a></li>
+        <li><a onclick="showAdminPanel('add-product')">➕ Add Product</a></li>
+        <li><a onclick="showAdminPanel('categories')">📁 Categories</a></li>
+      </ul>
+      <div class="menu-section">Trade</div>
+      <ul class="admin-menu">
+        <li><a onclick="showAdminPanel('global-orders')">🌍 Export Inquiries</a></li>
+        <li><a onclick="showAdminPanel('india-orders')">🛒 India Orders</a></li>
+        <li><a onclick="showAdminPanel('farmer-orders')">👨‍🌾 Farmer Listings</a></li>
+      </ul>
+      <div class="menu-section">Users</div>
+      <ul class="admin-menu">
+        <li><a onclick="showAdminPanel('users')">👥 All Users</a></li>
+        <li><a onclick="showAdminPanel('farmers')">🌾 Farmers</a></li>
+        <li><a onclick="showAdminPanel('buyers')">🌍 Global Buyers</a></li>
+      </ul>
+      <div class="menu-section">Settings</div>
+      <ul class="admin-menu">
+        <li><a onclick="showAdminPanel('settings')">⚙️ Site Settings</a></li>
+        <li><a onclick="showAdminPanel('reports')">📄 Reports</a></li>
+      </ul>
+    </div>
+
+    <div class="admin-main">
+      <!-- DASHBOARD PANEL -->
+      <div class="admin-panel active" id="panel-dashboard">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;flex-wrap:wrap;gap:10px;">
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;">Good Morning 👋</div>
+            <div style="color:#666;font-size:0.88rem;margin-top:4px;">BharatAgro Dashboard — Today: <span id="today-date"></span></div>
+          </div>
+          <button class="btn btn-primary-gold" onclick="openModal('add-product-modal')">+ Add New Product</button>
+        </div>
+        <div class="stat-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));">
+          <div class="stat-card"><div style="font-size:1.4rem;margin-bottom:8px;">💰</div><div class="stat-num" style="color:var(--gold);">₹48.2L</div><div class="stat-lbl">Revenue (Month)</div><div class="stat-chg chg-up">↑ 22% vs last month</div></div>
+          <div class="stat-card"><div style="font-size:1.4rem;margin-bottom:8px;">📦</div><div class="stat-num" style="color:#1565C0;">284</div><div class="stat-lbl">Total Orders</div><div class="stat-chg chg-up">↑ 34 this week</div></div>
+          <div class="stat-card"><div style="font-size:1.4rem;margin-bottom:8px;">🌍</div><div class="stat-num" style="color:var(--leaf2);">62</div><div class="stat-lbl">Export Inquiries</div><div class="stat-chg chg-up">↑ 12 pending</div></div>
+          <div class="stat-card"><div style="font-size:1.4rem;margin-bottom:8px;">🛒</div><div class="stat-num" style="color:var(--red);">198</div><div class="stat-lbl">India Orders</div><div class="stat-chg chg-up">↑ 18 today</div></div>
+          <div class="stat-card"><div style="font-size:1.4rem;margin-bottom:8px;">👨‍🌾</div><div class="stat-num" style="color:var(--leaf2);">8,240</div><div class="stat-lbl">Farmers Onboard</div><div class="stat-chg chg-up">↑ 142 new</div></div>
+          <div class="stat-card"><div style="font-size:1.4rem;margin-bottom:8px;">🌾</div><div class="stat-num" style="color:var(--saffron);">124</div><div class="stat-lbl">Active Products</div><div class="stat-chg chg-up">↑ 8 new</div></div>
+        </div>
+
+        <!-- CHARTS ROW -->
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;margin-bottom:24px;">
+          <div class="chart-wrap">
+            <div class="chart-title">Monthly Revenue (₹ Lakhs)</div>
+            <div class="bar-chart">
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1;"><div class="bar" style="height:55%;background:linear-gradient(180deg,#4CAF50,#2E7D32);"></div><div class="bar-label">Jan</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1;"><div class="bar" style="height:62%;background:linear-gradient(180deg,#4CAF50,#2E7D32);"></div><div class="bar-label">Feb</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1;"><div class="bar" style="height:70%;background:linear-gradient(180deg,#4CAF50,#2E7D32);"></div><div class="bar-label">Mar</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1;"><div class="bar" style="height:58%;background:linear-gradient(180deg,#4CAF50,#2E7D32);"></div><div class="bar-label">Apr</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1;"><div class="bar" style="height:80%;background:linear-gradient(180deg,#4CAF50,#2E7D32);"></div><div class="bar-label">May</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1;"><div class="bar" style="height:74%;background:linear-gradient(180deg,#4CAF50,#2E7D32);"></div><div class="bar-label">Jun</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1;"><div class="bar" style="height:88%;background:linear-gradient(180deg,#66BB6A,#4CAF50);"></div><div class="bar-label">Jul</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1;"><div class="bar" style="height:76%;background:linear-gradient(180deg,#4CAF50,#2E7D32);"></div><div class="bar-label">Aug</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1;"><div class="bar" style="height:92%;background:linear-gradient(180deg,#F5BC00,#C8960C);"></div><div class="bar-label">Sep</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1;"><div class="bar" style="height:85%;background:linear-gradient(180deg,#F5BC00,#C8960C);"></div><div class="bar-label">Oct</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1;"><div class="bar" style="height:78%;background:linear-gradient(180deg,#4CAF50,#2E7D32);"></div><div class="bar-label">Nov</div></div>
+              <div style="display:flex;flex-direction:column;align-items:center;flex:1;"><div class="bar" style="height:100%;background:linear-gradient(180deg,#F5BC00,#C8960C);"></div><div class="bar-label">Dec</div></div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-title">Revenue Split</div>
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:5px;"><span>🌍 Global Export</span><span style="font-weight:700;">65%</span></div>
+                <div style="background:#EEE;border-radius:4px;height:8px;"><div style="width:65%;background:linear-gradient(90deg,#1565C0,#42A5F5);height:100%;border-radius:4px;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:5px;"><span>🛒 India Retail</span><span style="font-weight:700;">25%</span></div>
+                <div style="background:#EEE;border-radius:4px;height:8px;"><div style="width:25%;background:linear-gradient(90deg,#C62828,#EF5350);height:100%;border-radius:4px;"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:5px;"><span>👨‍🌾 Procurement</span><span style="font-weight:700;">10%</span></div>
+                <div style="background:#EEE;border-radius:4px;height:8px;"><div style="width:10%;background:linear-gradient(90deg,#2E7D32,#4CAF50);height:100%;border-radius:4px;"></div></div>
+              </div>
+            </div>
+            <div style="margin-top:20px;padding:14px;background:var(--cream);border-radius:10px;">
+              <div style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.5px;color:#888;margin-bottom:4px;">Top Product</div>
+              <div style="font-weight:700;font-size:0.92rem;">🌶️ Red Chilli Export</div>
+              <div style="color:var(--leaf2);font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.95rem;margin-top:3px;">₹12.4L / month</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RECENT ORDERS TABLE -->
+        <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;margin-bottom:14px;">Recent Orders</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Order ID</th><th>Customer</th><th>Type</th><th>Product</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td class="td-name">#BA-2814</td><td>Ahmed Al-Rashid, UAE</td><td><span class="badge badge-bulk">Export</span></td><td>Red Chilli 10MT</td><td style="font-weight:700;color:var(--leaf);">₹8,40,000</td><td><span class="status st-shipped">Shipped</span></td><td><button class="btn btn-sm" style="background:#E3F2FD;color:#1565C0;border:none;cursor:pointer;">View</button></td></tr>
+              <tr><td class="td-name">#BA-2813</td><td>Priya Sharma, Mumbai</td><td><span class="badge badge-organic" style="background:#FFEBEE;color:#C62828;">Retail</span></td><td>Turmeric 2kg + Cumin 1kg</td><td style="font-weight:700;color:var(--leaf);">₹1,240</td><td><span class="status st-done">Delivered</span></td><td><button class="btn btn-sm" style="background:#E3F2FD;color:#1565C0;border:none;cursor:pointer;">View</button></td></tr>
+              <tr><td class="td-name">#BA-2812</td><td>James Morrison, UK</td><td><span class="badge badge-bulk">Export</span></td><td>Basmati Rice 25MT</td><td style="font-weight:700;color:var(--leaf);">₹19,87,500</td><td><span class="status st-active">Processing</span></td><td><button class="btn btn-sm" style="background:#E3F2FD;color:#1565C0;border:none;cursor:pointer;">View</button></td></tr>
+              <tr><td class="td-name">#FA-441</td><td>Ramesh Patel (Farmer)</td><td><span class="badge badge-new">Procurement</span></td><td>Onion 8MT Supply</td><td style="font-weight:700;color:var(--leaf);">₹1,76,000</td><td><span class="status st-pending">Pending</span></td><td><button class="btn btn-sm" style="background:#FFF8E1;color:#F57F17;border:none;cursor:pointer;">Review</button></td></tr>
+              <tr><td class="td-name">#BA-2811</td><td>Fatima Al-Hassan, Saudi</td><td><span class="badge badge-bulk">Export</span></td><td>Turmeric 5MT</td><td style="font-weight:700;color:var(--leaf);">₹7,22,500</td><td><span class="status st-shipped">Shipped</span></td><td><button class="btn btn-sm" style="background:#E3F2FD;color:#1565C0;border:none;cursor:pointer;">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- FARMER LISTINGS -->
+        <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;margin:28px 0 14px;">Pending Farmer Listings — Needs Review</div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Farmer</th><th>Produce</th><th>Qty</th><th>Ask Price</th><th>Location</th><th>Grade</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td class="td-name">Suresh Kumar</td><td>Red Onion</td><td>5,000 KG</td><td>₹21/kg</td><td>Nashik, MH</td><td><span class="status st-active">A Grade</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-primary-green btn-sm" onclick="showToast('✅ Listing Approved!')">Approve</button><button class="btn btn-sm" style="background:#FFEBEE;color:#C62828;border:none;cursor:pointer;" onclick="showToast('❌ Listing Rejected')">Reject</button></div></td></tr>
+              <tr><td class="td-name">Manjunath Reddy</td><td>Red Chilli</td><td>2,000 KG</td><td>₹92/kg</td><td>Guntur, AP</td><td><span class="status st-active">A Grade</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-primary-green btn-sm" onclick="showToast('✅ Listing Approved!')">Approve</button><button class="btn btn-sm" style="background:#FFEBEE;color:#C62828;border:none;cursor:pointer;" onclick="showToast('❌ Listing Rejected')">Reject</button></div></td></tr>
+              <tr><td class="td-name">Harbhajan Singh</td><td>Basmati Rice</td><td>20,000 KG</td><td>₹65/kg</td><td>Amritsar, PB</td><td><span class="status st-pending">B Grade</span></td><td><div style="display:flex;gap:6px;"><button class="btn btn-primary-green btn-sm" onclick="showToast('✅ Listing Approved!')">Approve</button><button class="btn btn-sm" style="background:#FFEBEE;color:#C62828;border:none;cursor:pointer;" onclick="showToast('❌ Listing Rejected')">Reject</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PRODUCTS PANEL -->
+      <div class="admin-panel" id="panel-products">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:10px;">
+          <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;">All Products (124)</div>
+          <button class="btn btn-primary-gold" onclick="openModal('add-product-modal')">+ Add New Product</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>Category</th><th>Export Price</th><th>Retail Price</th><th>Stock</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">🌶️</span><div class="td-name">Guntur Red Chilli S4</div></div></td><td>Spices</td><td>$1,200/MT</td><td>₹95/100g</td><td>12,000 KG</td><td><span class="status st-active">Active</span></td><td><button class="btn btn-sm" style="background:#FFF8E1;color:#F57F17;border:none;cursor:pointer;" onclick="showToast('✏️ Opening product editor...')">Edit</button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">🍚</span><div class="td-name">Basmati Rice 1121</div></div></td><td>Rice & Grains</td><td>$950/MT</td><td>₹180/kg</td><td>45,000 KG</td><td><span class="status st-active">Active</span></td><td><button class="btn btn-sm" style="background:#FFF8E1;color:#F57F17;border:none;cursor:pointer;" onclick="showToast('✏️ Opening product editor...')">Edit</button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">💛</span><div class="td-name">Turmeric Finger Lakadong</div></div></td><td>Spices</td><td>$1,800/MT</td><td>₹68/100g</td><td>8,000 KG</td><td><span class="status st-active">Active</span></td><td><button class="btn btn-sm" style="background:#FFF8E1;color:#F57F17;border:none;cursor:pointer;" onclick="showToast('✏️ Opening product editor...')">Edit</button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">🧅</span><div class="td-name">Nashik Red Onion</div></div></td><td>Vegetables</td><td>$280/MT</td><td>₹45/kg</td><td>0 KG</td><td><span class="status st-cancelled">Out of Stock</span></td><td><button class="btn btn-sm" style="background:#FFF8E1;color:#F57F17;border:none;cursor:pointer;" onclick="showToast('✏️ Opening product editor...')">Edit</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- USERS PANEL -->
+      <div class="admin-panel" id="panel-users">
+        <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:24px;">All Users (15,420)</div>
+        <div class="stat-grid" style="margin-bottom:24px;">
+          <div class="stat-card"><div class="stat-num" style="color:#1565C0;">2,840</div><div class="stat-lbl">Global Buyers</div></div>
+          <div class="stat-card"><div class="stat-num" style="color:#C62828;">4,340</div><div class="stat-lbl">India Customers</div></div>
+          <div class="stat-card"><div class="stat-num" style="color:var(--leaf2);">8,240</div><div class="stat-lbl">Farmers/Suppliers</div></div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Type</th><th>Country</th><th>Joined</th><th>Orders</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td class="td-name">Ahmed Al-Rashid</td><td><span class="badge badge-bulk">Global Buyer</span></td><td>🇦🇪 UAE</td><td>Jan 2024</td><td>14</td><td><span class="status st-active">Active</span></td><td><button class="btn btn-sm" style="background:#E3F2FD;color:#1565C0;border:none;cursor:pointer;">View</button></td></tr>
+              <tr><td class="td-name">Priya Sharma</td><td><span class="badge" style="background:#FFEBEE;color:#C62828;">India Retail</span></td><td>🇮🇳 India</td><td>Mar 2024</td><td>7</td><td><span class="status st-active">Active</span></td><td><button class="btn btn-sm" style="background:#E3F2FD;color:#1565C0;border:none;cursor:pointer;">View</button></td></tr>
+              <tr><td class="td-name">Suresh Kumar</td><td><span class="badge badge-organic">Farmer</span></td><td>🇮🇳 India</td><td>Feb 2024</td><td>3 listings</td><td><span class="status st-active">Verified</span></td><td><button class="btn btn-sm" style="background:#E3F2FD;color:#1565C0;border:none;cursor:pointer;">View</button></td></tr>
+              <tr><td class="td-name">James Morrison</td><td><span class="badge badge-bulk">Global Buyer</span></td><td>🇬🇧 UK</td><td>Nov 2023</td><td>22</td><td><span class="status st-active">Active</span></td><td><button class="btn btn-sm" style="background:#E3F2FD;color:#1565C0;border:none;cursor:pointer;">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ANALYTICS PANEL -->
+      <div class="admin-panel" id="panel-analytics">
+        <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:24px;">Business Analytics</div>
+        <div class="stat-grid" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-bottom:28px;">
+          <div class="stat-card"><div class="stat-num" style="color:var(--gold);">₹6.2Cr</div><div class="stat-lbl">Total Revenue (YTD)</div><div class="stat-chg chg-up">↑ 38% vs last year</div></div>
+          <div class="stat-card"><div class="stat-num" style="color:#1565C0;">$8.4M</div><div class="stat-lbl">Export Value (USD)</div><div class="stat-chg chg-up">↑ 42% vs last year</div></div>
+          <div class="stat-card"><div class="stat-num" style="color:var(--red);">2,840</div><div class="stat-lbl">Global Inquiries</div><div class="stat-chg chg-up">↑ 28% this quarter</div></div>
+          <div class="stat-card"><div class="stat-num" style="color:var(--leaf2);">92%</div><div class="stat-lbl">Order Fulfillment</div><div class="stat-chg chg-up">↑ Industry avg: 78%</div></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <div class="chart-wrap">
+            <div class="chart-title">Top Export Products (by Value)</div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+              <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;"><span>🌶️ Red Chilli</span><span style="font-weight:700;">₹1.8Cr</span></div><div style="background:#EEE;border-radius:4px;height:10px;"><div style="width:85%;background:linear-gradient(90deg,#E65100,#FF6D00);height:100%;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;"><span>🍚 Basmati Rice</span><span style="font-weight:700;">₹1.5Cr</span></div><div style="background:#EEE;border-radius:4px;height:10px;"><div style="width:72%;background:linear-gradient(90deg,#F5BC00,#C8960C);height:100%;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;"><span>💛 Turmeric</span><span style="font-weight:700;">₹1.1Cr</span></div><div style="background:#EEE;border-radius:4px;height:10px;"><div style="width:55%;background:linear-gradient(90deg,#1565C0,#42A5F5);height:100%;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;"><span>🌿 Cumin Seeds</span><span style="font-weight:700;">₹0.8Cr</span></div><div style="background:#EEE;border-radius:4px;height:10px;"><div style="width:40%;background:linear-gradient(90deg,#2E7D32,#4CAF50);height:100%;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;"><span>🧅 Onion</span><span style="font-weight:700;">₹0.6Cr</span></div><div style="background:#EEE;border-radius:4px;height:10px;"><div style="width:30%;background:linear-gradient(90deg,#6A1B9A,#AB47BC);height:100%;border-radius:4px;"></div></div></div>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <div class="chart-title">Top Export Countries (Volume)</div>
+            <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+              <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;"><span>🇦🇪 UAE</span><span style="font-weight:700;">24%</span></div><div style="background:#EEE;border-radius:4px;height:10px;"><div style="width:24%;background:linear-gradient(90deg,#C8960C,#F5BC00);height:100%;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;"><span>🇺🇸 USA</span><span style="font-weight:700;">18%</span></div><div style="background:#EEE;border-radius:4px;height:10px;"><div style="width:18%;background:linear-gradient(90deg,#1565C0,#42A5F5);height:100%;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;"><span>🇬🇧 UK</span><span style="font-weight:700;">14%</span></div><div style="background:#EEE;border-radius:4px;height:10px;"><div style="width:14%;background:linear-gradient(90deg,#B71C1C,#EF5350);height:100%;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;"><span>🇸🇦 Saudi Arabia</span><span style="font-weight:700;">12%</span></div><div style="background:#EEE;border-radius:4px;height:10px;"><div style="width:12%;background:linear-gradient(90deg,#2E7D32,#4CAF50);height:100%;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;"><span>🇩🇪 Germany</span><span style="font-weight:700;">8%</span></div><div style="background:#EEE;border-radius:4px;height:10px;"><div style="width:8%;background:linear-gradient(90deg,#4527A0,#7B1FA2);height:100%;border-radius:4px;"></div></div></div>
+              <div><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px;"><span>🌍 Others</span><span style="font-weight:700;">24%</span></div><div style="background:#EEE;border-radius:4px;height:10px;"><div style="width:24%;background:linear-gradient(90deg,#546E7A,#90A4AE);height:100%;border-radius:4px;"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS PANEL -->
+      <div class="admin-panel" id="panel-settings">
+        <div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:24px;">Site Settings</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:800px;">
+          <div style="background:#fff;border-radius:var(--radius);padding:24px;border:1px solid rgba(0,0,0,0.07);">
+            <div style="font-weight:700;margin-bottom:16px;font-size:0.95rem;">Business Info</div>
+            <div class="fg"><label>Business Name</label><input type="text" value="BharatAgro Global Exports"></div>
+            <div class="fg"><label>APEDA IEC Code</label><input type="text" placeholder="IEC Number"></div>
+            <div class="fg"><label>GST Number</label><input type="text" placeholder="GST Number"></div>
+            <button class="btn btn-primary-green" onclick="showToast('✅ Settings saved!')">Save Changes</button>
+          </div>
+          <div style="background:#fff;border-radius:var(--radius);padding:24px;border:1px solid rgba(0,0,0,0.07);">
+            <div style="font-weight:700;margin-bottom:16px;font-size:0.95rem;">Contact Details</div>
+            <div class="fg"><label>Email</label><input type="email" placeholder="contact@yourcompany.com"></div>
+            <div class="fg"><label>WhatsApp / Phone</label><input type="tel" placeholder="+91 98765 43210"></div>
+            <div class="fg"><label>Address</label><input type="text" placeholder="City, State, India"></div>
+            <button class="btn btn-primary-green" onclick="showToast('✅ Contact info saved!')">Save Changes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- OTHER PANELS (placeholder) -->
+      <div class="admin-panel" id="panel-global-orders"><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:24px;">Export Inquiries</div><div class="tbl-wrap"><table><thead><tr><th>Inquiry #</th><th>Buyer</th><th>Country</th><th>Product</th><th>Qty</th><th>Status</th></tr></thead><tbody><tr><td class="td-name">#EXP-1024</td><td>Al-Noor Trading</td><td>🇦🇪 UAE</td><td>Basmati Rice</td><td>50 MT</td><td><span class="status st-pending">Pending Quote</span></td></tr><tr><td class="td-name">#EXP-1023</td><td>Spice World UK</td><td>🇬🇧 UK</td><td>Mixed Spices</td><td>10 MT</td><td><span class="status st-active">Negotiating</span></td></tr><tr><td class="td-name">#EXP-1022</td><td>Japan Foods Corp</td><td>🇯🇵 Japan</td><td>Turmeric Powder</td><td>5 MT</td><td><span class="status st-done">Order Confirmed</span></td></tr></tbody></table></div></div>
+      <div class="admin-panel" id="panel-india-orders"><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:24px;">India Retail Orders</div><div class="tbl-wrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Amount</th><th>Status</th></tr></thead><tbody><tr><td class="td-name">#IND-8821</td><td>Ravi Kumar, Hyderabad</td><td>Turmeric 200g, Cumin 100g</td><td>₹420</td><td><span class="status st-shipped">Shipped</span></td></tr><tr><td class="td-name">#IND-8820</td><td>Ananya Gupta, Delhi</td><td>Basmati Rice 5kg</td><td>₹900</td><td><span class="status st-done">Delivered</span></td></tr><tr><td class="td-name">#IND-8819</td><td>Murugan K, Chennai</td><td>Organic Jaggery 1kg, Dal 2kg</td><td>₹680</td><td><span class="status st-active">Processing</span></td></tr></tbody></table></div></div>
+      <div class="admin-panel" id="panel-farmer-orders"><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:24px;">Farmer Procurement Listings</div><div class="tbl-wrap"><table><thead><tr><th>Farmer</th><th>Produce</th><th>Qty</th><th>Price</th><th>Location</th><th>Action</th></tr></thead><tbody><tr><td class="td-name">Vijay Patil</td><td>Onion</td><td>8,000 KG</td><td>₹20/kg</td><td>Pune, MH</td><td><button class="btn btn-primary-green btn-sm" onclick="showToast('✅ Approved!')">Approve</button></td></tr><tr><td class="td-name">Lakshmi Devi</td><td>Turmeric</td><td>3,000 KG</td><td>₹130/kg</td><td>Erode, TN</td><td><button class="btn btn-primary-green btn-sm" onclick="showToast('✅ Approved!')">Approve</button></td></tr></tbody></table></div></div>
+      <div class="admin-panel" id="panel-categories"><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:24px;">Product Categories</div><div class="g4"><div class="stat-card" style="text-align:center;"><div style="font-size:2rem;">🌶️</div><div class="stat-num">2,400</div><div class="stat-lbl">Spices & Herbs</div></div><div class="stat-card" style="text-align:center;"><div style="font-size:2rem;">🍚</div><div class="stat-num">1,800</div><div class="stat-lbl">Rice & Grains</div></div><div class="stat-card" style="text-align:center;"><div style="font-size:2rem;">🥭</div><div class="stat-num">640</div><div class="stat-lbl">Fruits</div></div><div class="stat-card" style="text-align:center;"><div style="font-size:2rem;">🌾</div><div class="stat-num">720</div><div class="stat-lbl">Pulses & Dal</div></div></div></div>
+      <div class="admin-panel" id="panel-farmers"><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:24px;">Registered Farmers & Suppliers (8,240)</div><div class="tbl-wrap"><table><thead><tr><th>Name</th><th>State</th><th>Produce</th><th>Total Sold</th><th>Status</th></tr></thead><tbody><tr><td class="td-name">Suresh Kumar</td><td>Maharashtra</td><td>Onion, Tomato</td><td>28,000 KG</td><td><span class="status st-active">Verified</span></td></tr><tr><td class="td-name">Ramesh Reddy</td><td>Andhra Pradesh</td><td>Red Chilli</td><td>15,000 KG</td><td><span class="status st-active">Verified</span></td></tr><tr><td class="td-name">Gurpreet Singh</td><td>Punjab</td><td>Basmati Rice, Wheat</td><td>82,000 KG</td><td><span class="status st-active">Verified</span></td></tr></tbody></table></div></div>
+      <div class="admin-panel" id="panel-buyers"><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:24px;">Global Buyers (2,840)</div><div class="tbl-wrap"><table><thead><tr><th>Company</th><th>Country</th><th>Total Orders</th><th>Total Value</th><th>Status</th></tr></thead><tbody><tr><td class="td-name">Al-Noor Trading LLC</td><td>🇦🇪 UAE</td><td>24</td><td>$4.2M</td><td><span class="status st-active">Premium</span></td></tr><tr><td class="td-name">Spice World Ltd</td><td>🇬🇧 UK</td><td>18</td><td>$2.8M</td><td><span class="status st-active">Premium</span></td></tr><tr><td class="td-name">Asia Foods Corp</td><td>🇯🇵 Japan</td><td>12</td><td>$1.9M</td><td><span class="status st-active">Active</span></td></tr></tbody></table></div></div>
+      <div class="admin-panel" id="panel-reports"><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:24px;">Reports</div><div class="g2"><div class="card" style="padding:22px;cursor:pointer;" onclick="showToast('📄 Generating report...')"><div style="font-size:2rem;margin-bottom:10px;">📊</div><div style="font-weight:700;margin-bottom:6px;">Monthly Revenue Report</div><div style="font-size:0.83rem;color:#666;">Complete P&L for current month</div></div><div class="card" style="padding:22px;cursor:pointer;" onclick="showToast('📄 Generating report...')"><div style="font-size:2rem;margin-bottom:10px;">🌍</div><div style="font-weight:700;margin-bottom:6px;">Export Summary Report</div><div style="font-size:0.83rem;color:#666;">All shipments, countries, products</div></div><div class="card" style="padding:22px;cursor:pointer;" onclick="showToast('📄 Generating report...')"><div style="font-size:2rem;margin-bottom:10px;">👨‍🌾</div><div style="font-weight:700;margin-bottom:6px;">Farmer Procurement Report</div><div style="font-size:0.83rem;color:#666;">All procurements and payments</div></div><div class="card" style="padding:22px;cursor:pointer;" onclick="showToast('📄 Generating report...')"><div style="font-size:2rem;margin-bottom:10px;">📦</div><div style="font-weight:700;margin-bottom:6px;">Inventory Report</div><div style="font-size:0.83rem;color:#666;">Stock levels, reorder alerts</div></div></div></div>
+      <div class="admin-panel" id="panel-add-product"><div style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:24px;">Add New Product</div><div style="background:#fff;border-radius:var(--radius);padding:28px;max-width:700px;border:1px solid rgba(0,0,0,0.07);"><div class="frow"><div class="fg"><label>Product Name</label><input type="text" placeholder="e.g. Guntur Red Chilli S4"></div><div class="fg"><label>Category</label><select><option>Spices</option><option>Rice & Grains</option><option>Fresh Produce</option><option>Pulses</option><option>Oilseeds</option><option>Tea & Coffee</option></select></div></div><div class="frow"><div class="fg"><label>Export Price ($/MT)</label><input type="number" placeholder="1200"></div><div class="fg"><label>Retail Price (₹)</label><input type="text" placeholder="95/100g"></div></div><div class="frow"><div class="fg"><label>Min Order Qty (Export)</label><input type="text" placeholder="5 MT"></div><div class="fg"><label>Current Stock (KG)</label><input type="number" placeholder="10000"></div></div><div class="fg"><label>Origin State</label><input type="text" placeholder="e.g. Guntur, Andhra Pradesh"></div><div class="fg"><label>Product Description</label><textarea placeholder="Quality specs, grades, certifications, packaging details..."></textarea></div><div class="fg"><label>Product Emoji (for display)</label><input type="text" placeholder="🌶️"></div><button class="btn btn-primary-green btn-full" onclick="showToast('✅ Product added successfully!')">Add Product</button></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODALS ===================== -->
+<!-- Login -->
+<div class="overlay" id="login-modal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('login-modal')">✕</button>
+    <div class="modal-title">Welcome Back 👋</div>
+    <div class="modal-sub">Sign in to your BharatAgro account</div>
+    <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+    <div class="fg"><label>Password</label><input type="password" placeholder="••••••••"></div>
+    <div style="display:flex;gap:10px;margin-bottom:16px;">
+      <button class="btn btn-primary-green btn-full" onclick="closeModal('login-modal');showToast('✅ Logged in successfully!')">Login</button>
+    </div>
+    <div style="text-align:center;font-size:0.83rem;color:#888;">No account? <a href="#" style="color:var(--leaf2);font-weight:700;" onclick="closeModal('login-modal');openModal('register-modal')">Register Free</a></div>
+  </div>
+</div>
+
+<!-- Register -->
+<div class="overlay" id="register-modal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('register-modal')">✕</button>
+    <div class="modal-title">Create Account 🌾</div>
+    <div class="modal-sub">Join India's biggest agri trade platform</div>
+    <div class="fg"><label>Account Type</label>
+      <select id="reg-type">
+        <option value="global">🌍 Global Buyer (International)</option>
+        <option value="india">🛒 India Customer (Retail)</option>
+        <option value="farmer">👨‍🌾 Farmer / Wholesaler / Supplier</option>
+      </select>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Full Name</label><input type="text" placeholder="Your Name"></div>
+      <div class="fg"><label>Business / Company</label><input type="text" placeholder="Company Name"></div>
+    </div>
+    <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+    <div class="fg"><label>Phone / WhatsApp</label><input type="tel" placeholder="+91 / +1 ..."></div>
+    <div class="fg"><label>Password</label><input type="password" placeholder="Create strong password"></div>
+    <button class="btn btn-primary-green btn-full" onclick="closeModal('register-modal');showToast('🎉 Account created! Welcome to BharatAgro.')">Create Account</button>
+  </div>
+</div>
+
+<!-- Export Inquiry -->
+<div class="overlay" id="inquiry-modal">
+  <div class="modal" style="max-width:520px;">
+    <button class="modal-x" onclick="closeModal('inquiry-modal')">✕</button>
+    <div class="modal-title">Send Trade Inquiry 🌍</div>
+    <div class="modal-sub">Tell us your requirements — we respond within 4 hours with pricing & availability.</div>
+    <div class="frow">
+      <div class="fg"><label>Your Name</label><input type="text" placeholder="Full Name"></div>
+      <div class="fg"><label>Company</label><input type="text" placeholder="Company Name"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"></div>
+      <div class="fg"><label>Country</label><input type="text" placeholder="Your Country"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Product Required</label><input type="text" placeholder="e.g. Red Chilli, Basmati Rice"></div>
+      <div class="fg"><label>Quantity (MT)</label><input type="number" placeholder="e.g. 10"></div>
+    </div>
+    <div class="fg"><label>Incoterms / Payment</label>
+      <select><option>FOB Mumbai</option><option>CIF Destination Port</option><option>CFR</option><option>LC at sight</option><option>TT in advance</option></select>
+    </div>
+    <div class="fg"><label>Message</label><textarea placeholder="Quality requirements, certifications needed, delivery timeline..."></textarea></div>
+    <button class="btn btn-primary-blue btn-full" onclick="closeModal('inquiry-modal');showToast('✅ Inquiry sent! We will reply within 4 hours.')">Send Inquiry</button>
+  </div>
+</div>
+
+<!-- Checkout -->
+<div class="overlay" id="checkout-modal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('checkout-modal')">✕</button>
+    <div class="modal-title">Checkout 🛒</div>
+    <div class="modal-sub">Enter delivery details to complete your order</div>
+    <div class="frow">
+      <div class="fg"><label>Full Name</label><input type="text" placeholder="Your Name"></div>
+      <div class="fg"><label>Phone</label><input type="tel" placeholder="+91 ..."></div>
+    </div>
+    <div class="fg"><label>Address</label><input type="text" placeholder="House/Flat, Street"></div>
+    <div class="frow">
+      <div class="fg"><label>City</label><input type="text" placeholder="City"></div>
+      <div class="fg"><label>PIN Code</label><input type="text" placeholder="6-digit PIN"></div>
+    </div>
+    <div class="fg"><label>State</label><select><option>Select State</option><option>Maharashtra</option><option>Delhi</option><option>Karnataka</option><option>Tamil Nadu</option><option>Telangana</option><option>Gujarat</option></select></div>
+    <div class="fg"><label>Payment Method</label>
+      <select><option>UPI (Google Pay / PhonePe)</option><option>Credit / Debit Card</option><option>Net Banking</option><option>Cash on Delivery</option></select>
+    </div>
+    <button class="btn btn-primary-red btn-full" onclick="closeModal('checkout-modal');clearCart();showToast('🎉 Order placed! You will receive a confirmation SMS.')">Place Order</button>
+  </div>
+</div>
+
+<!-- Track Order -->
+<div class="overlay" id="track-modal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('track-modal')">✕</button>
+    <div class="modal-title">Track Your Order 📦</div>
+    <div class="modal-sub">Enter your order ID or phone number</div>
+    <div class="fg"><label>Order ID or Phone</label><input type="text" placeholder="#BA-2814 or +91..."></div>
+    <button class="btn btn-primary-red btn-full" onclick="closeModal('track-modal');showToast('📦 Order #BA-2813 — In Transit — Hyderabad → Mumbai → Delivered')">Track Order</button>
+  </div>
+</div>
+
+<!-- Sell Modal -->
+<div class="overlay" id="sell-modal">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal('sell-modal')">✕</button>
+    <div class="modal-title">List Your Produce 🌾</div>
+    <div class="modal-sub">We'll contact you within 2 hours with a price offer</div>
+    <div class="fg"><label>Crop / Product Name</label><input type="text" placeholder="e.g. Red Onion, Turmeric, Basmati Rice"></div>
+    <div class="frow">
+      <div class="fg"><label>Quantity Available</label><input type="number" placeholder="in KG"></div>
+      <div class="fg"><label>Your Expected Price</label><input type="number" placeholder="₹ per KG"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Location</label><input type="text" placeholder="Village / District, State"></div>
+      <div class="fg"><label>Grade</label><select><option>A Grade (Export)</option><option>B Grade (Retail)</option><option>C Grade</option></select></div>
+    </div>
+    <div class="fg"><label>Your Phone / WhatsApp</label><input type="tel" placeholder="+91 ..."></div>
+    <button class="btn btn-primary-green btn-full" onclick="closeModal('sell-modal');showToast('✅ Listing submitted! BharatAgro team will call you within 2 hours.')">Submit Listing</button>
+  </div>
+</div>
+
+<!-- Add Product Modal (Admin) -->
+<div class="overlay" id="add-product-modal">
+  <div class="modal" style="max-width:480px;">
+    <button class="modal-x" onclick="closeModal('add-product-modal')">✕</button>
+    <div class="modal-title">Add New Product</div>
+    <div class="fg"><label>Product Name</label><input type="text" placeholder="Product name"></div>
+    <div class="frow">
+      <div class="fg"><label>Category</label><select><option>Spices</option><option>Rice & Grains</option><option>Vegetables</option><option>Fruits</option><option>Pulses</option></select></div>
+      <div class="fg"><label>Emoji</label><input type="text" placeholder="🌶️" style="font-size:1.4rem;text-align:center;"></div>
+    </div>
+    <div class="frow">
+      <div class="fg"><label>Export Price $/MT</label><input type="number" placeholder="1200"></div>
+      <div class="fg"><label>India Price ₹</label><input type="text" placeholder="95/100g"></div>
+    </div>
+    <div class="fg"><label>Stock (KG)</label><input type="number" placeholder="5000"></div>
+    <button class="btn btn-primary-gold btn-full" onclick="closeModal('add-product-modal');showToast('✅ Product added!')">Add Product</button>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+let cart = [];
+let cartOpen = false;
+
+// ===== PAGE NAVIGATION =====
+function goPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+  if (name === 'india') renderIndiaProducts();
+}
+
+// ===== ADMIN PANELS =====
+function showAdminPanel(name) {
+  document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.admin-menu a').forEach(a => a.classList.remove('active'));
+  const panel = document.getElementById('panel-' + name);
+  if (panel) panel.classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ===== MODALS =====
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) { o.classList.remove('open'); document.body.style.overflow = ''; }});
+});
+
+// ===== TOAST =====
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3800);
+}
+
+// ===== CART =====
+const products = [
+  { id:1, icon:'🌶️', name:'Guntur Red Chilli Powder', weight:'100g', price:95, badge:'organic' },
+  { id:2, icon:'🍚', name:'Basmati Rice Premium 1121', weight:'1 KG', price:180, badge:'premium' },
+  { id:3, icon:'💛', name:'Organic Turmeric Powder', weight:'100g', price:68, badge:'organic' },
+  { id:4, icon:'🌿', name:'Cumin Seeds (Jeera)', weight:'100g', price:88, badge:'organic' },
+  { id:5, icon:'🌾', name:'Toor Dal (Split Pigeon Pea)', weight:'1 KG', price:130, badge:'' },
+  { id:6, icon:'🍫', name:'Organic Jaggery Powder', weight:'500g', price:110, badge:'organic' },
+  { id:7, icon:'🫒', name:'Cold Press Sesame Oil', weight:'500ml', price:240, badge:'premium' },
+  { id:8, icon:'🍵', name:'Darjeeling Green Tea', weight:'50g', price:320, badge:'premium' },
+  { id:9, icon:'🥭', name:'Alphonso Mango Pulp', weight:'850g', price:180, badge:'' },
+];
+
+function renderIndiaProducts() {
+  const grid = document.getElementById('india-products-grid');
+  if (!grid) return;
+  grid.innerHTML = products.map(p => `
+    <div class="card">
+      <div class="card-img" style="background:linear-gradient(135deg,#FDF6EC,#EDE4D0);">
+        ${p.icon}
+        ${p.badge ? `<span class="badge badge-${p.badge} card-badge-abs">${p.badge.charAt(0).toUpperCase()+p.badge.slice(1)}</span>` : ''}
+      </div>
+      <div class="card-body">
+        <div class="card-origin">🌾 Direct from Farm</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-spec">Net Weight: ${p.weight} · No preservatives · Quality assured</div>
+        <div class="card-foot">
+          <div><div class="card-price" style="color:#C62828;">₹${p.price}</div><div class="card-moq">per ${p.weight}</div></div>
+          <button class="btn btn-primary-red btn-sm" onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function addToCart(id) {
+  const prod = products.find(p => p.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) { existing.qty++; }
+  else { cart.push({...prod, qty: 1}); }
+  updateCart();
+  showToast('🛒 ' + prod.name + ' added to cart!');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCart();
+}
+
+function updateQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (item) {
+    item.qty += delta;
+    if (item.qty <= 0) removeFromCart(id);
+    else updateCart();
+  }
+}
+
+function updateCart() {
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  const total = cart.reduce((s, c) => s + c.qty * c.price, 0);
+  document.getElementById('cart-count').textContent = count;
+  document.getElementById('cart-count-nav').textContent = count;
+  document.getElementById('cart-total').textContent = '₹' + total.toLocaleString('en-IN');
+  const itemsEl = document.getElementById('cart-items');
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<div style="text-align:center;padding:40px;color:#999;font-size:0.9rem;">Your cart is empty<br>Start shopping! 🛒</div>';
+  } else {
+    itemsEl.innerHTML = cart.map(c => `
+      <div class="cart-item">
+        <div class="ci-icon">${c.icon}</div>
+        <div class="ci-info">
+          <div class="ci-name">${c.name}</div>
+          <div class="ci-price">₹${c.price} × ${c.qty} = ₹${(c.price*c.qty).toLocaleString('en-IN')}</div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="updateQty(${c.id},-1)">−</button>
+            <span class="qty-val">${c.qty}</span>
+            <button class="qty-btn" onclick="updateQty(${c.id},1)">+</button>
+          </div>
+        </div>
+        <button class="ci-rm" onclick="removeFromCart(${c.id})">🗑</button>
+      </div>
+    `).join('');
+  }
+}
+
+function toggleCart() {
+  const panel = document.getElementById('cart-panel');
+  cartOpen = !cartOpen;
+  panel.classList.toggle('open', cartOpen);
+}
+
+function clearCart() {
+  cart = [];
+  updateCart();
+  cartOpen = false;
+  document.getElementById('cart-panel').classList.remove('open');
+}
+
+// ===== GLOBAL SECTIONS =====
+function showGlobalSection(name) { /* can be expanded */ }
+function showFarmerSection(name) { /* can be expanded */ }
+
+// ===== INIT =====
+document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-IN', {weekday:'long',day:'numeric',month:'long',year:'numeric'});
+renderIndiaProducts();
+</script>
+</body>
+</html>
